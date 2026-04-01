@@ -40,8 +40,8 @@ def transform_text(text):
 
 # ====== CHECK IF MODEL FILES EXIST ======
 if not os.path.exists("vectorizer.pkl") or not os.path.exists("model.pkl"):
-    st.error("❌ Model files not found!")
-    st.info("👉 Please run 'train_model.py' first to generate vectorizer.pkl and model.pkl")
+    st.error(" Model files not found!")
+    st.info(" Please run 'train_model.py' first to generate vectorizer.pkl and model.pkl")
     st.stop()  # stop execution if files missing
 
 # Load saved model and vectorizer
@@ -49,7 +49,7 @@ tfidf = pickle.load(open('vectorizer.pkl', 'rb'))
 model = pickle.load(open('model.pkl', 'rb'))
 
 # ====== STREAMLIT UI ======
-st.title("📧 Email Classifier")
+st.title(" Email Classifier")
 
 html_temp = """
 <div style="background-color:tomato;padding:10px">
@@ -59,11 +59,11 @@ html_temp = """
 """
 st.markdown(html_temp, unsafe_allow_html=True)
 
-input_sms = st.text_area("✉️ Enter the message")
+input_sms = st.text_area(" Enter the message")
 
-if st.button('🔍 Analyze'):
+if st.button(' Analyze'):
     if input_sms.strip() == "":
-        st.warning("⚠️ Please enter a message first")
+        st.warning(" Please enter a message first")
     else:
         transformed_sms = transform_text(input_sms)
         vector_input = tfidf.transform([transformed_sms])
@@ -75,13 +75,10 @@ if st.button('🔍 Analyze'):
         result = model.predict(vector_input)[0]
 
         if result == 1:
-            st.error("🚨 Spam Message Detected")
+            st.error(" Spam Message Detected")
         else:
-            st.success("✅ Safe Message (Not Spam)")
+            st.success(" Safe Message (Not Spam)")
 
-        st.write(f"📊 Spam Probability: {spam_prob:.2f}%")
-        st.write(f"📊 Not Spam Probability: {ham_prob:.2f}%")
+        st.write(f" Spam Probability: {spam_prob:.2f}%")
+        st.write(f" Not Spam Probability: {ham_prob:.2f}%")
 
-# Footer
-st.markdown("<hr style='border: 2px solid black;'>", unsafe_allow_html=True)
-st.write("© 2026 Khadija Ali | Made With ❤️ in Pakistan 🇵🇰")
